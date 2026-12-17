@@ -1,25 +1,30 @@
 # MyriS — Myric Safe
 
-**Android üçün pulsuz, privacy-first, modullu təhlükəsizlik tətbiqi.**
+**A free, privacy-first, modular security app for Android.**
 
-> **Status:** 🟡 İnkişaf mərhələsindədir. Hələ quraşdırıla bilən versiya yoxdur.
+> **Status:** 🟡 In development. There is no installable release yet.
 
-## Nə olacaq
+## Planned features
 
-- **Link Guard** — şübhəli link və phishing yoxlaması, cihazda.
-- **App Inspector / APK Guard** — APK imza, icazə və risk analizi, cihazda.
-- **DNS Guard** — reklam və tracker bloklaması; trafik heç bir serverə göndərilmir.
+- **Link Guard** — checks suspicious links and phishing pages on the device.
+- **App Inspector / APK Guard** — APK signature, permission and risk analysis on the device.
+- **DNS Guard** — blocks ads and trackers through a local DNS filter. Your traffic is not sent to any server.
 - **Privacy Center, Identity Vault, App Lock, Call Guard.**
-- **MyriS Terminal** — öz terminalı və Debian Linux mühiti.
-- **MyriS Wiki** və MyriS haqqında suallara cavab verən köməkçi (`askai`).
+- **MyriS Terminal** — a built-in terminal with a Debian Linux environment.
+- **MyriS Wiki** and an in-app assistant (`askai`) that answers questions about MyriS.
+- **20+ languages**, including Azərbaycan dili and Türkçe.
 
-## Prinsiplər
+## Principles
 
-- **Pulsuz:** əsas funksiyalar ödəniş divarının arxasında deyil. Reklam və izləmə yoxdur.
-- **Privacy-first:** mümkün olan hər şey cihazda emal olunur.
-- **Dürüst təhlükəsizlik:** "100% təhlükəsiz" kimi iddialar yoxdur. Hər funksiyanın nəyi edib nəyi etmədiyi açıq yazılır.
-- **İmzalı yeniləmələr:** hər release və modul kriptoqrafik imza ilə yoxlanılır.
+- **Free:** core features are not behind a paywall. No ads, no tracking.
+- **Privacy-first:** everything that can run on the device runs on the device.
+- **Honest security:** no "100% protection" claims. Every feature states what it does and what it does not do.
+- **Signed updates:** every release and module is verified with a cryptographic signature.
 
-## Lisenziya
+## Requirements
 
-Hələ seçilməyib. Lisenziya əlavə olunana qədər bu repo açıq mənbə sayılmır.
+- Android 9 or newer.
+
+## License
+
+Not chosen yet. Until a license is added, this repository is not open source.
