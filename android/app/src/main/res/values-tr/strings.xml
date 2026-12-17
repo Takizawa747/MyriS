@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_about">Hakkında</string>
+    <string name="action_back">Geri</string>
+
+    <string name="welcome_tagline">Android için gizlilik odaklı güvenlik.</string>
+    <string name="status_not_activated">Etkinleştirilmedi</string>
+    <string name="welcome_activation_title">Bu cihaz henüz etkinleştirilmedi</string>
+    <string name="welcome_activation_body">Kişisel anahtarla etkinleştirme sonraki bir sürümde gelecek. O zamana kadar koruma özellikleri kapalı kalır.</string>
+    <string name="welcome_dev_build">Geliştirme sürümü %1$s</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_system">Sistem varsayılanı</string>
+    <string name="settings_language_hint">Kararlı sürümden önce daha fazla dil eklenecek.</string>
+    <string name="settings_display">Ekran</string>
+    <string name="settings_reduce_motion">Hareketi azalt</string>
+    <string name="settings_reduce_motion_summary">Ekran geçişlerini ve diğer animasyonları kapatır.</string>
+
+    <string name="about_title">Hakkında</string>
+    <string name="about_description">MyriS, Android için ücretsiz ve gizlilik odaklı bir güvenlik uygulamasıdır. Reklam göstermez ve sizi takip etmez.</string>
+    <string name="about_network_none">Bu sürümde ağ erişimi yok</string>
+    <string name="about_network_used">Bu sürüm ağı kullanabilir</string>
+    <string name="about_principles_title">İlkeler</string>
+    <string name="about_principle_free">Ücretsiz: temel özellikler asla ücretli olmaz.</string>
+    <string name="about_principle_local">Önce cihaz: cihazda çalışabilen her şey cihazda çalışır.</string>
+    <string name="about_principle_honest">Dürüst: kusursuz koruma vaadi yok.</string>
+    <string name="about_build_info">Derleme bilgileri</string>
+    <string name="about_version">Sürüm</string>
+    <string name="about_build_type">Derleme türü</string>
+    <string name="about_android_api">Android API düzeyi</string>
+</resources>

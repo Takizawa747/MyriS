@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Names are not translated. -->
+    <string name="app_name" translatable="false">MyriS</string>
+    <string name="brand_name" translatable="false">MyriS</string>
+    <string name="brand_full_name" translatable="false">Myric Safe</string>
+
+    <!-- Common actions -->
+    <string name="action_settings">Settings</string>
+    <string name="action_about">About</string>
+    <string name="action_back">Back</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">Privacy-first security for Android.</string>
+    <string name="status_not_activated">Not activated</string>
+    <string name="welcome_activation_title">This device is not activated yet</string>
+    <string name="welcome_activation_body">Activation with a personal key arrives in a later build. Until then, protection features stay off.</string>
+    <!-- %1$s is the version name, for example 0.1.0-dev -->
+    <string name="welcome_dev_build">Development build %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_language_hint">More languages will be added before the stable release.</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_reduce_motion_summary">Turns off screen transitions and other animations.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_description">MyriS is a free, privacy-first security app for Android. It shows no ads and does not track you.</string>
+    <string name="about_network_none">No network access in this build</string>
+    <string name="about_network_used">This build can use the network</string>
+    <string name="about_principles_title">Principles</string>
+    <string name="about_principle_free">Free: core features are never behind a paywall.</string>
+    <string name="about_principle_local">On-device first: what can run on the device runs on the device.</string>
+    <string name="about_principle_honest">Honest: no claims of perfect protection.</string>
+    <string name="about_build_info">Build information</string>
+    <string name="about_version">Version</string>
+    <string name="about_build_type">Build type</string>
+    <string name="about_android_api">Android API level</string>
+</resources>

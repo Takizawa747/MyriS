@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep in sync with ui/theme/Tokens.kt. Only used before Compose draws the first frame. -->
+    <color name="graphite_background">#FF0F1113</color>
+    <color name="accent_green">#FF7BC79A</color>
+</resources>

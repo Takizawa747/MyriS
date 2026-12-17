@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_about">Haqqında</string>
+    <string name="action_back">Geri</string>
+
+    <string name="welcome_tagline">Android üçün məxfiliyi önə çəkən təhlükəsizlik.</string>
+    <string name="status_not_activated">Aktivləşdirilməyib</string>
+    <string name="welcome_activation_title">Bu cihaz hələ aktivləşdirilməyib</string>
+    <string name="welcome_activation_body">Şəxsi açarla aktivləşdirmə növbəti versiyalarda əlavə olunacaq. O vaxta qədər qoruma funksiyaları söndürülü qalır.</string>
+    <string name="welcome_dev_build">Sınaq versiyası %1$s</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_system">Sistem dili</string>
+    <string name="settings_language_hint">Stabil versiyadan əvvəl daha çox dil əlavə olunacaq.</string>
+    <string name="settings_display">Ekran</string>
+    <string name="settings_reduce_motion">Animasiyaları azalt</string>
+    <string name="settings_reduce_motion_summary">Ekran keçidlərini və digər animasiyaları söndürür.</string>
+
+    <string name="about_title">Haqqında</string>
+    <string name="about_description">MyriS Android üçün pulsuz, məxfiliyi önə çəkən təhlükəsizlik tətbiqidir. Reklam göstərmir və sizi izləmir.</string>
+    <string name="about_network_none">Bu versiyada şəbəkə girişi yoxdur</string>
+    <string name="about_network_used">Bu versiya şəbəkədən istifadə edə bilər</string>
+    <string name="about_principles_title">Prinsiplər</string>
+    <string name="about_principle_free">Pulsuz: əsas funksiyalar heç vaxt ödənişli olmur.</string>
+    <string name="about_principle_local">Əvvəlcə cihaz: cihazda işləyə bilən hər şey cihazda işləyir.</string>
+    <string name="about_principle_honest">Dürüst: mükəmməl qoruma vəd etmirik.</string>
+    <string name="about_build_info">Versiya məlumatı</string>
+    <string name="about_version">Versiya</string>
+    <string name="about_build_type">Yığım növü</string>
+    <string name="about_android_api">Android API səviyyəsi</string>
+</resources>

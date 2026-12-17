@@ -1,4 +1,4 @@
-# ---- Secrets: heç vaxt commit etmə ----
+# ---- Secrets: never commit these ----
 .env
 .env.*
 !.env.example
@@ -16,6 +16,7 @@ secrets/
 
 # ---- Android / Gradle ----
 .gradle/
+.kotlin/
 build/
 local.properties
 captures/

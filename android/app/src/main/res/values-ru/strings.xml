@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Настройки</string>
+    <string name="action_about">О приложении</string>
+    <string name="action_back">Назад</string>
+
+    <string name="welcome_tagline">Безопасность для Android с заботой о приватности.</string>
+    <string name="status_not_activated">Не активировано</string>
+    <string name="welcome_activation_title">Это устройство ещё не активировано</string>
+    <string name="welcome_activation_body">Активация личным ключом появится в одной из следующих сборок. До этого функции защиты отключены.</string>
+    <string name="welcome_dev_build">Тестовая сборка %1$s</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_language_hint">Другие языки появятся до стабильного выпуска.</string>
+    <string name="settings_display">Экран</string>
+    <string name="settings_reduce_motion">Уменьшить движение</string>
+    <string name="settings_reduce_motion_summary">Отключает переходы между экранами и другие анимации.</string>
+
+    <string name="about_title">О приложении</string>
+    <string name="about_description">MyriS — бесплатное приложение безопасности для Android, в котором приватность на первом месте. Без рекламы и без слежки.</string>
+    <string name="about_network_none">В этой сборке нет доступа к сети</string>
+    <string name="about_network_used">Эта сборка может использовать сеть</string>
+    <string name="about_principles_title">Принципы</string>
+    <string name="about_principle_free">Бесплатно: основные функции никогда не станут платными.</string>
+    <string name="about_principle_local">Сначала устройство: всё, что может работать на устройстве, работает на нём.</string>
+    <string name="about_principle_honest">Честно: никаких обещаний идеальной защиты.</string>
+    <string name="about_build_info">Информация о сборке</string>
+    <string name="about_version">Версия</string>
+    <string name="about_build_type">Тип сборки</string>
+    <string name="about_android_api">Уровень Android API</string>
+</resources>
