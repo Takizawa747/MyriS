@@ -1,0 +1,55 @@
+# ---- Secrets: heç vaxt commit etmə ----
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.der
+keystore.properties
+signing.properties
+secrets/
+*.secret
+
+# ---- Android / Gradle ----
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+# ---- Rust ----
+target/
+
+# ---- Node ----
+node_modules/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- VM images / large artifacts ----
+*.qcow2
+*.img
+*.iso
+
+# ---- Logs ----
+*.log
