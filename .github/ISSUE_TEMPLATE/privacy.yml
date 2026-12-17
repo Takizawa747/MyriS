@@ -1,0 +1,19 @@
+name: Privacy concern
+description: Something collects, sends or shows more data than it should.
+labels: ["privacy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove personal data (phone numbers, e-mail addresses, account names) from text, logs and screenshots.
+  - type: textarea
+    id: concern
+    attributes:
+      label: What is the concern?
+      description: Which data, where you saw it, and why it worries you.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: MyriS version

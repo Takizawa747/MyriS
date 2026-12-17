@@ -25,6 +25,18 @@
 
 - Android 9 or newer.
 
+## Building
+
+See [android/README.md](android/README.md).
+
+## Security
+
+Found a vulnerability? Please report it privately. See [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
 Not chosen yet. Until a license is added, this repository is not open source.

@@ -1,0 +1,80 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, lint and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Build, lint and run unit tests
+        run: >-
+          ./gradlew --stacktrace
+          assembleDebug assembleRelease
+          lintDebug lintRelease
+          testDebugUnitTest
+          assembleDebugAndroidTest
+          cyclonedxDirectBom
+
+      - name: Check licenses of shipped dependencies
+        run: python3 ../tools/ci/check_sbom_licenses.py app/build/reports/sbom/myris-android.cdx.json
+
+      - name: Check APKs for embedded secrets
+        run: ../tools/ci/check_apk_secrets.sh app/build/outputs/apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: myris-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: myris-android-sbom
+          path: android/app/build/reports/sbom/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+          retention-days: 7

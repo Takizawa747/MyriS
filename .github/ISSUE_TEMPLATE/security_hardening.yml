@@ -1,0 +1,20 @@
+name: Security hardening idea
+description: A non-sensitive idea to make MyriS more secure. Not for vulnerabilities.
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Stop if you found a vulnerability.** Report it privately with "Report a security vulnerability" instead.
+        This form is for public, non-sensitive ideas, such as a stricter default or a missing check.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be hardened, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional. Standards, documentation or similar projects.

@@ -1,0 +1,29 @@
+name: Performance or battery problem
+description: Slowness, high battery use, heat or memory problems.
+labels: ["performance"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is slow or uses too much?
+      description: Which screen or feature, and how often it happens.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, RAM and Android version
+      placeholder: Galaxy A54, 8 GB, Android 15
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: MyriS version
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements
+      description: Optional. Battery usage screenshots, timings, or anything you measured.

@@ -1,0 +1,16 @@
+name: Design or accessibility
+description: Layout, readability, contrast, screen reader or translation problems.
+labels: ["design"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: Include the language and any accessibility settings you use (font size, screen reader, reduce motion).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Check them for personal data first.
