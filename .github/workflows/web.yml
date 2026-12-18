@@ -70,7 +70,8 @@ jobs:
       - name: Build with deployment settings
         env:
           MYRIS_WEB_ROUTE: 'example.com/myris*'
-          MYRIS_API_SERVICE_ID: 6b2c8f0e-1d3a-4b5c-9e7f-a0b1c2d3e4f5
+          # A placeholder: real service IDs never go into this repository.
+          MYRIS_API_SERVICE_ID: 00000000-0000-4000-8000-000000000000
         run: |
           npm run deploy-config
           npx wrangler deploy --dry-run --outdir dist --config wrangler.deploy.jsonc
