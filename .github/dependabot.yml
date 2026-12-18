@@ -30,3 +30,20 @@ updates:
       actions:
         patterns:
           - "*"
+
+  - package-ecosystem: gomod
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    # modernc.org/sqlite needs the exact modernc.org/libc version from its own
+    # go.mod, so libc only moves together with sqlite.
+    ignore:
+      - dependency-name: modernc.org/libc
+    groups:
+      sqlite:
+        patterns:
+          - "modernc.org/*"

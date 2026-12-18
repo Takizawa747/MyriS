@@ -1,0 +1,91 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # The runner's preinstalled Go downloads the toolchain that go.mod asks for.
+      GOTOOLCHAIN: auto
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Show Go version
+        run: go version
+
+      - name: Check that go.mod and go.sum are tidy
+        run: go mod tidy -diff
+
+      - name: Check formatting
+        run: |
+          # Use the gofmt of the toolchain from go.mod, not the runner's.
+          unformatted="$("$(go env GOROOT)/bin/gofmt" -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::These files are not formatted with gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test with the race detector
+        run: go test -race -count=1 ./...
+
+      - name: Check for known vulnerabilities
+        run: |
+          # "go run pkg@version" does not read go.mod to pick a toolchain, so
+          # pin the module's toolchain explicitly.
+          GOTOOLCHAIN="$(go env GOVERSION)" go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+      - name: Build static binaries
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          version="$(git rev-parse --short HEAD)"
+          for arch in arm64 amd64; do
+            out="dist/myris-api-linux-${arch}"
+            GOOS=linux GOARCH="$arch" go build -trimpath \
+              -ldflags "-s -w -X main.version=${version}" \
+              -o "$out" ./cmd/myris-api
+            info="$(file -b "$out")"
+            echo "${out}: ${info}"
+            case "$info" in
+              *'statically linked'*) ;;
+              *) echo "::error::${out} is not statically linked"; exit 1 ;;
+            esac
+          done
+
+      - name: Upload arm64 binary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: myris-api-linux-arm64
+          path: backend/dist/myris-api-linux-arm64
+          if-no-files-found: error
+          retention-days: 14

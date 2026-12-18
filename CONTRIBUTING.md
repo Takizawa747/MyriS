@@ -31,6 +31,15 @@ cd android
 ./gradlew testDebugUnitTest lintDebug assembleRelease
 ```
 
+For the backend, see [backend/README.md](backend/README.md):
+
+```bash
+cd backend
+gofmt -l .
+go vet ./...
+go test -race -count=1 ./...
+```
+
 ## Rules for code
 
 - **No secrets in the repository.** Keys, keystores, tokens and passwords come from the

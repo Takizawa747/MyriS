@@ -1,0 +1,8 @@
+# Build output
+/dist/
+/myris-api
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal

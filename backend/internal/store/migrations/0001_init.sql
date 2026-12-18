@@ -1,0 +1,12 @@
+-- 0001_init: the baseline. It creates no tables on purpose.
+--
+-- Applying it marks the database as managed by myris-api; the migration
+-- runner creates schema_migrations itself. Feature tables come in later
+-- migrations.
+--
+-- Rules for migrations in this directory:
+--   * Name files NNNN_name.sql and number them from 0001 without gaps.
+--   * Each file runs in one transaction together with its schema_migrations
+--     row. Statements that cannot run inside a transaction (VACUUM, or
+--     PRAGMA foreign_keys and journal_mode) do not belong here.
+--   * Never edit a migration after it has been released. Add a new one.

@@ -29,6 +29,14 @@
 
 See [android/README.md](android/README.md).
 
+## Backend
+
+[`backend/`](backend/) holds `myris-api`, the MyriS server: a small Go service that keeps its
+data in SQLite and ships as one static binary. It is a skeleton for now: the health check works,
+and the device and administration APIs deny every request until authentication is in place.
+It listens only on a unix socket or a loopback address and never logs IP addresses.
+See [backend/README.md](backend/README.md).
+
 ## Security
 
 Found a vulnerability? Please report it privately. See [SECURITY.md](SECURITY.md).
