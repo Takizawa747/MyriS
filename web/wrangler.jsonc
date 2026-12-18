@@ -1,0 +1,26 @@
+// myris-web. Deployment settings that are not stored in this repository
+// (the route and the Workers VPC service ID) are added by
+// scripts/deploy-config.mjs. Comments must be whole lines starting with //.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "myris-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Reachable only through the route added at deploy time: no workers.dev
+  // address and no preview URLs that would bypass the zone's rules.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Invocation logs would keep request metadata, such as addresses.
+  "observability": {
+    "enabled": false
+  },
+  "send_metrics": false,
+  "assets": {
+    "directory": "./public",
+    // Only the API runs the Worker script. Every other path is a static file
+    // or the 404 page, and costs no Worker request.
+    "run_worker_first": ["/myris/api", "/myris/api/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

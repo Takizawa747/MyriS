@@ -37,6 +37,13 @@ and the device and administration APIs deny every request until authentication i
 It listens only on a unix socket or a loopback address and never logs IP addresses.
 See [backend/README.md](backend/README.md).
 
+## Website
+
+[`web/`](web/) holds `myris-web`, a Cloudflare Worker that serves the public MyriS pages and
+passes API requests to `myris-api` over a private connection, so the API has no public address
+of its own. It forwards only the headers the API needs, never client addresses or cookies, and
+stores no request logs. See [web/README.md](web/README.md).
+
 ## Security
 
 Found a vulnerability? Please report it privately. See [SECURITY.md](SECURITY.md).

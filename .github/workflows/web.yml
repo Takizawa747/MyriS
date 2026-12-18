@@ -1,0 +1,76 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+  pull_request:
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      # Node.js comes straight from nodejs.org and is checked against a pinned hash:
+      # SHA-256 of node-$NODE_VERSION-linux-x64.tar.xz from
+      # https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt
+      NODE_VERSION: v26.15.1
+      NODE_SHA256: 382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        working-directory: ${{ runner.temp }}
+        run: |
+          file="node-${NODE_VERSION}-linux-x64.tar.xz"
+          curl -fsSL --retry 3 -o "$file" "https://nodejs.org/dist/${NODE_VERSION}/${file}"
+          echo "${NODE_SHA256}  ${file}" | sha256sum -c -
+          mkdir node
+          tar -xJf "$file" -C node --strip-components=1
+          echo "$PWD/node/bin" >> "$GITHUB_PATH"
+
+      - name: Show versions
+        run: node --version && npm --version
+
+      # Install scripts are not run: no dependency gets to execute code at install time.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Build with deployment settings
+        env:
+          MYRIS_WEB_ROUTE: 'example.com/myris*'
+          MYRIS_API_SERVICE_ID: 6b2c8f0e-1d3a-4b5c-9e7f-a0b1c2d3e4f5
+        run: |
+          npm run deploy-config
+          npx wrangler deploy --dry-run --outdir dist --config wrangler.deploy.jsonc
