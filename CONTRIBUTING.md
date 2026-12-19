@@ -48,7 +48,9 @@ go test -race -count=1 ./...
 - **New permissions need a reason.** Explain in the pull request why the feature needs it
   and what happens if the user denies it.
 - **New dependencies need a reason.** Say why it is needed, its license, and that it is maintained.
-  Fewer dependencies mean a smaller attack surface.
+  Fewer dependencies mean a smaller attack surface. When you add or update an Android
+  dependency, also update `android/gradle/verification-metadata.xml` as described in
+  [android/README.md](android/README.md#dependency-verification).
 - **Accessibility:** status is never shown by color alone, touch targets are at least 48dp,
   and text colors must pass the contrast test.
 - **Honest UI:** no fake progress, fake scans or "100% protection" claims.

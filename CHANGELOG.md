@@ -14,6 +14,7 @@ follow [Semantic Versioning](https://semver.org/).
 - Design tokens with a WCAG contrast test, status badges with color, icon and text.
 - Hardening: no permissions, backups and device transfer disabled, HTTPS only, R8 in release.
 - CI: build, lint, unit tests, SBOM, secret scanning and dependency updates.
+- Android dependency verification: Gradle checks SHA-256 checksums of all dependencies and plugins.
 - Backend skeleton (`backend/`): Go service `myris-api` with a health check, deny-by-default device
   and administration APIs, JSON errors with request IDs, an access log without IP addresses, and
   SQLite (WAL) with embedded migrations. Listens only on a unix socket or loopback.

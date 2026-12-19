@@ -24,6 +24,32 @@ cd android
 
 Instrumented tests need a device or emulator: `./gradlew connectedDebugAndroidTest`.
 
+## Dependency verification
+
+Gradle checks every dependency and plugin against the SHA-256 checksums in
+`gradle/verification-metadata.xml`. If an artifact is missing from the file or its checksum
+does not match, the build fails.
+
+When a dependency or plugin changes, including in Dependabot pull requests, update the file by
+running the tasks that CI runs with an empty Gradle user home, as on a fresh CI runner. With a
+filled cache Gradle skips some POM and BOM files, and a clean build then fails on them. Check
+that the new entries match what you changed, and commit the file with the change:
+
+```bash
+cd android
+GRADLE_USER_HOME="$(mktemp -d)" ./gradlew --write-verification-metadata sha256 \
+    assembleDebug assembleRelease lintDebug lintRelease \
+    testDebugUnitTest assembleDebugAndroidTest cyclonedxDirectBom
+```
+
+This downloads Gradle and every dependency again, so it takes a few minutes; delete the
+temporary directory afterwards. Gradle only adds entries to the file. To remove checksums of
+versions that are no longer used, delete the file and run the command again.
+
+The checksums are recorded on a Linux build host, as in CI. A few artifacts are platform-specific,
+for example `aapt2` from the Android Gradle plugin, so a build on macOS or Windows can fail until
+their checksums are added. Run the same command on that system to add them.
+
 ## Release signing
 
 Release signing reads four environment variables and nothing else:
